@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/tea_green"/>
+    <item android:drawable="@drawable/tea_leaf"/>
+</layer-list>

@@ -41,6 +41,13 @@ jobs:
       - run: flutter build web --release --web-content-hash --base-href / --dart-define="CHA_TARA_API_URL=$CHA_TARA_API_URL"
         env:
           CHA_TARA_API_URL: ${{ vars.CHA_TARA_API_URL }}
+      - name: Include signed Android APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APK_SHA256: 75ce9d02a07c8d07726cc5f9ebf5a4100305420217c99c6c42225d022ccfdcdc
+        run: |
+          gh release download android-v1.0.0 --pattern app.apk --dir build/web
+          echo "$APK_SHA256  build/web/app.apk" | sha256sum --check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
